@@ -120,6 +120,45 @@ A Service defines a specific Azure Service to be added.  It's important that the
 #### Platform
 A platform is a definition of a Code Repository and Build Pipeline YAML that is used to configure/deploy to a given Service (aka the Code for a Web Site).  It's important that the Id property is all lowercase and is unique.  A Platform can depend on a Service and be available to be picked if that Service is selected or not able to be picked if its dependency isn't selected.  A specific example, if the user can pick HTTP Load balancer or Service Bus to communicate from Web to Service, the Service Platforms can declare "I'm available if Service Bus is selected":
 ````json
+    {
+        "Title": ".Net Core",
+        "DependsOn": "servicebus",
+        "Id": "servicescoreservicebus",
+        "Repo": "https://github.com/andywahr/contosotravel-web-dotnet.git",
+        "Branch": "master",
+        "BuildYaml": "src/services-core-serviceBus-build.yaml"
+    },
+    {
+        "Title": ".Net Core",
+        "DependsOn": "eventgrid",
+        "Id": "servicescoreeventgrid",
+        "Repo": "https://github.com/andywahr/contosotravel-web-dotnet.git",
+        "Branch": "master",
+        "BuildYaml": "src/services-core-eventGrid-build.yaml"
+    },
+    {
+        "Title": ".Net Core",
+        "DependsOn": "http",
+        "Id": "servicescorehttp",
+        "Repo": "https://github.com/andywahr/contosotravel-web-dotnet.git",
+        "Branch": "master",
+        "BuildYaml": "src/services-core-eventGrid-build.yaml"
+    }
+````
+
+When you put it call together:
+
+       {
+            "Title": "Backend",
+            "Id": "backend",
+            "Choose": "One",
+            "Services": [
+                {
+                    "Title": "Functions",
+                    "Id": "functions",
+                    "Image": "functions.png",
+                    "IsAvailable": true,
+                    "Platforms": [
                         {
                             "Title": ".Net Core",
                             "DependsOn": "servicebus",
@@ -143,6 +182,227 @@ A platform is a definition of a Code Repository and Build Pipeline YAML that is 
                             "Repo": "https://github.com/andywahr/contosotravel-web-dotnet.git",
                             "Branch": "master",
                             "BuildYaml": "src/services-core-eventGrid-build.yaml"
+                        },
+                        {
+                            "Title": "Node JS",
+                            "DependsOn": "servicebus",
+                            "Id": "servicesnodeservicebus",
+                            "Repo": "https://github.com/andywahr/contosotravel-web-nodejs.git",
+                            "Branch": "master",
+                            "BuildYaml": "services-nodejs-serviceBus.yaml"
+                        },
+                        {
+                            "Title": "Node JS",
+                            "DependsOn": "eventgrid",
+                            "Id": "servicesnodeeventgrid",
+                            "Repo": "https://github.com/andywahr/contosotravel-web-nodejs.git",
+                            "Branch": "master",
+                            "BuildYaml": "services-nodejs-eventGrid.yaml"
+                        },
+                        {
+                            "Title": "Node JS",
+                            "DependsOn": "http",
+                            "Id": "servicesnodehttp",
+                            "Repo": "https://github.com/andywahr/contosotravel-web-nodejs.git",
+                            "Branch": "master",
+                            "BuildYaml": "services-nodejs-eventGrid.yaml"
                         }
-````
+                    ]
+                },
+                {
+                    "Title": "Kubernetes",
+                    "Id": "kubernetes",
+                    "Image": "kubernetes.png",
+                    "IsAvailable": true,
+                    "Platforms": [
+                        {
+                            "Title": ".Net Core",
+                            "Id": "servicescorekubeservicebus",
+                            "DependsOn": "servicebus",
+                            "Repo": "https://github.com/andywahr/contosotravel-web-dotnet.git",
+                            "Branch": "master",
+                            "BuildYaml": "src/services-core-kubernetes-build.yaml"
+                        },
+                        {
+                            "Title": ".Net Core",
+                            "Id": "servicescorekubeservicebus",
+                            "DependsOn": "eventgrid",
+                            "Repo": "https://github.com/andywahr/contosotravel-web-dotnet.git",
+                            "Branch": "master",
+                            "BuildYaml": "src/services-core-kubernetes-build.yaml"
+                        },
+                        {
+                            "Title": ".Net Core",
+                            "Id": "servicescorekubeservicebus",
+                            "DependsOn": "http",
+                            "Repo": "https://github.com/andywahr/contosotravel-web-dotnet.git",
+                            "Branch": "master",
+                            "BuildYaml": "src/services-core-kubernetes-build.yaml"
+                        },
+                        {
+                            "Title": "Node JS",
+                            "Id": "servicesnodekubeservicebus",
+                            "DependsOn": "servicebus",
+                            "Repo": "https://github.com/andywahr/contosotravel-web-nodejs.git",
+                            "Branch": "master",
+                            "BuildYaml": "/build-services-container.yaml"
+                        },
+                        {
+                            "Title": "Node JS",
+                            "Id": "servicesnodekubeservicebus",
+                            "DependsOn": "eventgrid",
+                            "Repo": "https://github.com/andywahr/contosotravel-web-nodejs.git",
+                            "Branch": "master",
+                            "BuildYaml": "/build-services-container.yaml"
+                        },
+                        {
+                            "Title": "Node JS",
+                            "Id": "servicesnodekubeservicebus",
+                            "DependsOn": "http",
+                            "Repo": "https://github.com/andywahr/contosotravel-web-nodejs.git",
+                            "Branch": "master",
+                            "BuildYaml": "/build-services-container.yaml"
+                        }
+                    ]
+                },
+                {
+                    "Title": "Services (IaaS)",
+                    "Id": "servicesiaas",
+                    "Image": "vm.png"
+                },
+                {
+                    "Title": "Service Fabric",
+                    "Id": "servicesservicefabric",
+                    "Image": "service-fabric.png"
+                }
+            ]
+        {
+            "Title": "Backend",
+            "Id": "backend",
+            "Choose": "One",
+            "Services": [
+                {
+                    "Title": "Functions",
+                    "Id": "functions",
+                    "Image": "functions.png",
+                    "IsAvailable": true,
+                    "Platforms": [
+                        {
+                            "Title": ".Net Core",
+                            "DependsOn": "servicebus",
+                            "Id": "servicescoreservicebus",
+                            "Repo": "https://github.com/andywahr/contosotravel-web-dotnet.git",
+                            "Branch": "master",
+                            "BuildYaml": "src/services-core-serviceBus-build.yaml"
+                        },
+                        {
+                            "Title": ".Net Core",
+                            "DependsOn": "eventgrid",
+                            "Id": "servicescoreeventgrid",
+                            "Repo": "https://github.com/andywahr/contosotravel-web-dotnet.git",
+                            "Branch": "master",
+                            "BuildYaml": "src/services-core-eventGrid-build.yaml"
+                        },
+                        {
+                            "Title": ".Net Core",
+                            "DependsOn": "http",
+                            "Id": "servicescorehttp",
+                            "Repo": "https://github.com/andywahr/contosotravel-web-dotnet.git",
+                            "Branch": "master",
+                            "BuildYaml": "src/services-core-eventGrid-build.yaml"
+                        },
+                        {
+                            "Title": "Node JS",
+                            "DependsOn": "servicebus",
+                            "Id": "servicesnodeservicebus",
+                            "Repo": "https://github.com/andywahr/contosotravel-web-nodejs.git",
+                            "Branch": "master",
+                            "BuildYaml": "services-nodejs-serviceBus.yaml"
+                        },
+                        {
+                            "Title": "Node JS",
+                            "DependsOn": "eventgrid",
+                            "Id": "servicesnodeeventgrid",
+                            "Repo": "https://github.com/andywahr/contosotravel-web-nodejs.git",
+                            "Branch": "master",
+                            "BuildYaml": "services-nodejs-eventGrid.yaml"
+                        },
+                        {
+                            "Title": "Node JS",
+                            "DependsOn": "http",
+                            "Id": "servicesnodehttp",
+                            "Repo": "https://github.com/andywahr/contosotravel-web-nodejs.git",
+                            "Branch": "master",
+                            "BuildYaml": "services-nodejs-eventGrid.yaml"
+                        }
+                    ]
+                },
+                {
+                    "Title": "Kubernetes",
+                    "Id": "kubernetes",
+                    "Image": "kubernetes.png",
+                    "IsAvailable": true,
+                    "Platforms": [
+                        {
+                            "Title": ".Net Core",
+                            "Id": "servicescorekubeservicebus",
+                            "DependsOn": "servicebus",
+                            "Repo": "https://github.com/andywahr/contosotravel-web-dotnet.git",
+                            "Branch": "master",
+                            "BuildYaml": "src/services-core-kubernetes-build.yaml"
+                        },
+                        {
+                            "Title": ".Net Core",
+                            "Id": "servicescorekubeservicebus",
+                            "DependsOn": "eventgrid",
+                            "Repo": "https://github.com/andywahr/contosotravel-web-dotnet.git",
+                            "Branch": "master",
+                            "BuildYaml": "src/services-core-kubernetes-build.yaml"
+                        },
+                        {
+                            "Title": ".Net Core",
+                            "Id": "servicescorekubeservicebus",
+                            "DependsOn": "http",
+                            "Repo": "https://github.com/andywahr/contosotravel-web-dotnet.git",
+                            "Branch": "master",
+                            "BuildYaml": "src/services-core-kubernetes-build.yaml"
+                        },
+                        {
+                            "Title": "Node JS",
+                            "Id": "servicesnodekubeservicebus",
+                            "DependsOn": "servicebus",
+                            "Repo": "https://github.com/andywahr/contosotravel-web-nodejs.git",
+                            "Branch": "master",
+                            "BuildYaml": "/build-services-container.yaml"
+                        },
+                        {
+                            "Title": "Node JS",
+                            "Id": "servicesnodekubeservicebus",
+                            "DependsOn": "eventgrid",
+                            "Repo": "https://github.com/andywahr/contosotravel-web-nodejs.git",
+                            "Branch": "master",
+                            "BuildYaml": "/build-services-container.yaml"
+                        },
+                        {
+                            "Title": "Node JS",
+                            "Id": "servicesnodekubeservicebus",
+                            "DependsOn": "http",
+                            "Repo": "https://github.com/andywahr/contosotravel-web-nodejs.git",
+                            "Branch": "master",
+                            "BuildYaml": "/build-services-container.yaml"
+                        }
+                    ]
+                },
+                {
+                    "Title": "Services (IaaS)",
+                    "Id": "servicesiaas",
+                    "Image": "vm.png"
+                },
+                {
+                    "Title": "Service Fabric",
+                    "Id": "servicesservicefabric",
+                    "Image": "service-fabric.png"
+                }
+            ]
+        }
 
