@@ -148,7 +148,8 @@ A platform is a definition of a Code Repository and Build Pipeline YAML that is 
 
 When you put it call together:
 
-       {
+````json
+      {
             "Title": "Backend",
             "Id": "backend",
             "Choose": "One",
@@ -405,4 +406,4 @@ When you put it call together:
                 }
             ]
         }
-
+````
