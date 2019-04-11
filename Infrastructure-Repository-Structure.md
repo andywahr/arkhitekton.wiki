@@ -16,6 +16,23 @@ The corresponding directory structure should be:
 In that directory would be things such as:
 * ARM template(s)
 * Terraform main.tf (used as a module)
-* JSON snippet containing additional Parameters to include in buildrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+* JSON snippet containing additional Parameters to include in build (deployParams.json)
 
-THheeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeer
+There is a feature that when a given Service is selected that has platforms that will add an additional Build Pipeline, during the setup of the Build Pipeline, if deployParams.json is in the SubDirectory, it will be used to add more custom Build Variables.  For example, using the example from above.  If the appservice is selected, then if the web/appservice/deployParams.json exists in the repository., it would be used.
+
+The format of deployParams.json is a JSON array without the surrounding square brackets [].  For example:
+
+````json
+"NamePrefix" : {
+    "value": "NAMEPREFIX"
+},
+"ConnectedServiceName" : {
+    "value": "CONNECTEDSERVICEID"
+},
+"DeployPlatform"  : {
+    "value": "kubernetes"
+},
+"SubscriptionId" : {
+    "value": "SUBSCRIPTIONID"
+}
+````
