@@ -410,4 +410,4 @@ When you put it call together:
 #### Special Categories
 There are 2 "special" categories, meaning the Arkhitekton Portal treats them a little different:
 1.  Base - The Services that are always there (Storage, Network, etc..) Should be Choose = All
-2.  Optional - The Services that are add-ons or not essential to the core Scenario.  Think of bolting on Analytics at the tail of an shopping website Scenario.  It's not absolutely required to demonstrate a running website, but is a great story to tell.
+2.  Optional - The Services that are add-ons or not essential to the core Scenario.  Should be Choose = Any.  Think of bolting on Analytics at the tail of an shopping website Scenario.  It's not absolutely required to demonstrate a running website, but is a great story to tell.
