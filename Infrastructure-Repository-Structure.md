@@ -36,3 +36,4 @@ The format of deployParams.json is a JSON array without the surrounding square b
     "value": "SUBSCRIPTIONID"
 }
 ````
+Look here for more information on Text Replacement:  [Build Variables and Text Replacement](Build-Variables-and-Text-Replacement)
