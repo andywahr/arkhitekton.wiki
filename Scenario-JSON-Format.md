@@ -98,7 +98,7 @@ This will return a JSON formatted array of extension.  Search for the last part 
 A Category is a logical slice of a Scenario, containing a list of Services (think individual App Services), with each Service potentially listing one to many Platforms (i.e. .Net, Node JS, Java, etc..).  For example, in a 3 Tier Web Application, you would have a Web Category, a Service Category, and a Database Category.  The Web Category would consist of App Service, AKS, and IaaS.  And each of those Services would support .Net Core and Node JS as Platforms.  
 
 #### Category 
-A Category is a grouping of Azure Services that be deployed to build out the Scenario.  A Category can require either all Services, some Services, one Service, or none required.  It's important that the Id property is all lowercase and is unique.  An example of a Category:
+A Category is a grouping of Azure Services that be deployed to build out the Scenario.  A Category can require either *All* Services, *Any* (zero to many) Services, or *One* Service.  It's important that the Id property is all lowercase and is unique.  An example of a Category:
 ````json
     {
        "Title": "Web",
@@ -407,3 +407,7 @@ When you put it call together:
             ]
         }
 ````
+#### Special Categories
+There are 2 "special" categories, meaning the Arkhitekton Portal treats them a little different:
+1.  Base - The Services that are always there (Storage, Network, etc..) Should be Choose = All
+2.  Optional - The Services that are add-ons or not essential to the core Scenario.  Think of bolting on Analytics at the tail of an shopping website Scenario.  It's not absolutely required to demonstrate a running website, but is a great story to tell.
